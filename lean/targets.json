@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-175929-BD7C-TomonPermutationExtremalBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "There exists an absolute constant $c>0$ such that for every integer $n>0$ some permutation of length $n$ has an undirected Hasse diagram $G$ satisfying $\\alpha(G)\\le n2^{-c\\sqrt{\\log n}}$ and $\\chi(G)\\ge 2^{c\\sqrt{\\log n}}$.",
+          "title": "Permutation cover graphs with large chromatic number",
+          "value": "This is the main random-permutation construction of the paper."
+        },
+        "zh": {
+          "statement": "存在绝对常数 $c>0$，使得对每个整数 $n>0$，都有一个长度为 $n$ 的排列，其无向哈斯图 $G$ 满足 $\\alpha(G)\\le n2^{-c\\sqrt{\\log n}}$ 且 $\\chi(G)\\ge 2^{c\\sqrt{\\log n}}$。",
+          "title": "高色数的排列覆盖图",
+          "value": "这是论文的主要随机排列构造。"
+        }
+      },
+      "source": {
+        "authors": [
+          "István Tomon"
+        ],
+        "locator": "Section 1, Theorem 2, page 2",
+        "path": "README.md",
+        "prior_credit": "Stated and proved by István Tomon in the cited edition.",
+        "revision": "a4e0b98b0872688079fe25609918f38b29c695c6",
+        "sha256": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf"
+      },
+      "state": "preparing",
+      "target_digest": "2b38b45c02ed620a7004bee5b173a29104064eb71e60c9f199e80a497ee3adfb"
+    }
+  }
 }
