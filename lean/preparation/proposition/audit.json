@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the logarithm is zero and the power of two is one. This leaves the unique singleton independent and requires at least one color.",
+      "clause": "source-claim",
+      "conclusion": "Every independent finite subset obeys the independence bound and every proper coloring obeys the color-count lower bound. The two bounds use the same choice of permutation and real parameter.",
+      "definitions": "A permutation contributes points with first coordinate its index and second coordinate its permuted index. The graph admits either directed product-order cover as undirected adjacency.",
+      "dependencies": "The comparison uses Mathlib finite permutations, real logarithm, square root and power. Altering the logarithm base only rescales the existential parameter.",
+      "hypotheses": "The order is positive and the witness is a permutation of its entire finite index type. The square root and logarithm are over the real numbers.",
+      "nonvacuity": "At order one an identity permutation exists and its only vertex requires at least one color. Larger orders cannot be discharged by an empty vertex type.",
+      "quantifiers": "There is a single strictly positive real parameter before the universal quantifier over positive natural orders. A permutation may depend on the order.",
+      "scope_and_credit": "This is Theorem 2, page two, with Tomon's explicit target of small independence and large chromatic number expressed through sets and colorings.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc6597c165f0ba7056aa450abfba4d3a899a83a83b0331feb5697493ad01b2df",
+  "repository": "lean4human/L4H-20261212-175929-BD7C-TomonPermutationExtremalBounds",
+  "reviewer_operation": "site-review-7QKVm7RI2K-XIDDP9qso0BQ7-SUYY3eFHWpecl0zfoY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "There is a single strictly positive real parameter before the universal quantifier over positive natural orders. A permutation may depend on the order. A permutation contributes points with first coordinate its index and second coordinate its permuted index. The graph admits either directed product-order cover as undirected adjacency. The order is positive and the witness is a permutation of its entire finite index type. The square root and logarithm are over the real numbers. Every independent finite subset obeys the independence bound and every proper coloring obeys the color-count lower bound. The two bounds use the same choice of permutation and real parameter. At order one the logarithm is zero and the power of two is one. This leaves the unique singleton independent and requires at least one color. At order one an identity permutation exists and its only vertex requires at least one color. Larger orders cannot be discharged by an empty vertex type. The comparison uses Mathlib finite permutations, real logarithm, square root and power. Altering the logarithm base only rescales the existential parameter. This is Theorem 2, page two, with Tomon's explicit target of small independence and large chromatic number expressed through sets and colorings.",
+  "source_digest": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf",
+  "target_id": "proposition"
+}
