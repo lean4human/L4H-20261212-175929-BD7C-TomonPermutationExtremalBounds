@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 2. For $n\\in\\mathbb{Z}^{+}$, there exists an $n$-element permutation, whose Hasse diagram $G$ satisfies $\\alpha(G)\\leq n2^{-c\\sqrt{\\log n}}\\quad\\text{and}\\quad\\chi(G)\\geq 2^{c\\sqrt{\\log n}}\\quad(c>0\\text{ is an absolute constant}).$",
+      "id": "source-claim",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 0 < n → ∃ π : Equiv.Perm (Fin n),\n    TomonLargeChromaticSmallIndependent (TomonHasseAdj false (TomonPermutationPoint π))\n      ((2 : ℝ) ^ (c * Real.sqrt (Real.log n)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a4e0b98b0872688079fe25609918f38b29c695c6",
+  "reading": {
+    "en": {
+      "contribution": "The previously quoted random permutation estimate gives orders that are polylogarithmic for the chromatic number. Here the result concerns existence of a specifically distributed permutation at every order.",
+      "credit": "István Tomon, Box-Delaunay graphs of large chromatic number, arXiv fixed edition, Section 1, Theorem 2, page 2.",
+      "motivation": "This is the main random-permutation construction of the paper.",
+      "statement": "There exists an absolute constant $c>0$ such that for every integer $n>0$ some permutation of length $n$ has an undirected Hasse diagram $G$ satisfying $\\alpha(G)\\le n2^{-c\\sqrt{\\log n}}$ and $\\chi(G)\\ge 2^{c\\sqrt{\\log n}}$.",
+      "title": "Permutation cover graphs with large chromatic number"
+    },
+    "zh": {
+      "contribution": "按原文命题给出可独立核验的 Lean 目标。",
+      "credit": "István Tomon，《Box-Delaunay graphs of large chromatic number》，arXiv 二零二六年九月第一版。第一节，定理二，第二页。",
+      "motivation": "这是论文的主要随机排列构造。",
+      "statement": "存在绝对常数 $c>0$，使得对每个整数 $n>0$，都有一个长度为 $n$ 的排列，其无向哈斯图 $G$ 满足 $\\alpha(G)\\le n2^{-c\\sqrt{\\log n}}$ 且 $\\chi(G)\\ge 2^{c\\sqrt{\\log n}}$。",
+      "title": "高色数的排列覆盖图"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175929-BD7C-TomonPermutationExtremalBounds",
+  "review_scope": {
+    "boundary_cases": "The statement uses only positive graph orders when there is a logarithmic bound. The finite vertex indices identify distinct labeled points where injectivity is required.",
+    "correspondence": {
+      "conclusion": "There exists an absolute constant $c>0$ such that for every integer $n>0$ some permutation of length $n$ has an undirected Hasse diagram $G$ satisfying $\\alpha(G)\\le n2^{-c\\sqrt{\\log n}}$ and $\\chi(G)\\ge 2^{c\\sqrt{\\log n}}$.",
+      "correspondence": "PermutationPoint takes both ranks as the coordinates. HasseAdj false recognizes the covers of the coordinatewise relation. The constant precedes the universally quantified graph order.",
+      "definitions": "The poset is the coordinatewise partial order on points whose coordinates are a position and its permutation value. The graph is the undirected cover graph.",
+      "hypotheses": "The finite domains and any asymptotic or level conditions are bound explicitly.",
+      "reviewer": "site-review-7QKVm7RI2K-XIDDP9qso0BQ7-SUYY3eFHWpecl0zfoY",
+      "scope": "The previously quoted random permutation estimate gives orders that are polylogarithmic for the chromatic number. Here the result concerns existence of a specifically distributed permutation at every order.",
+      "source_statement": "The quotation is from Section 1, Theorem 2, page 2 of the fixed edition."
+    },
+    "dependencies": "The frozen file uses Mathlib, real arithmetic, finite functions and natural-number counts.",
+    "domains": "The poset is the coordinatewise partial order on points whose coordinates are a position and its permutation value. The graph is the undirected cover graph.",
+    "nonvacuity": "Finite label spaces include explicit points and permutations at each order. Uniform samples consist of all finite Boolean tables, including each constant table.",
+    "preparer": "site-publication-a4e0b98b0872688079fe25609918f38b29c695c6",
+    "reviewer": "site-review-7QKVm7RI2K-XIDDP9qso0BQ7-SUYY3eFHWpecl0zfoY",
+    "source_sha256": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf",
+    "target_digest": "2b38b45c02ed620a7004bee5b173a29104064eb71e60c9f199e80a497ee3adfb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "István Tomon"
+    ],
+    "locator": "Section 1, Theorem 2, page 2",
+    "path": "README.md",
+    "prior_credit": "Stated and proved by István Tomon in the cited edition.",
+    "revision": "a4e0b98b0872688079fe25609918f38b29c695c6",
+    "sha256": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf"
+  },
+  "source_digest": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf",
+  "sources": {
+    "README.md": {
+      "sha256": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev TomonPoint := ℝ × ℝ\n\ndef TomonComparable (flipped : Bool) (a b : TomonPoint) : Prop :=\n  a.1 ≤ b.1 ∧ if flipped then b.2 ≤ a.2 else a.2 ≤ b.2\n\ndef TomonIsCover {n : ℕ} (flipped : Bool) (p : Fin n → TomonPoint) (i j : Fin n) : Prop :=\n  i ≠ j ∧ TomonComparable flipped (p i) (p j) ∧\n    ∀ a, a ≠ i → a ≠ j → ¬ (TomonComparable flipped (p i) (p a) ∧ TomonComparable flipped (p a) (p j))\n\ndef TomonHasseAdj {n : ℕ} (flipped : Bool) (p : Fin n → TomonPoint) (i j : Fin n) : Prop :=\n  TomonIsCover flipped p i j ∨ TomonIsCover flipped p j i\n\ndef TomonPermutationPoint {n : ℕ} (π : Equiv.Perm (Fin n)) (i : Fin n) : TomonPoint :=\n  (i.val, (π i).val)\n\ndef TomonIsIndependent {n : ℕ} (adj : Fin n → Fin n → Prop) (s : Finset (Fin n)) : Prop :=\n  ∀ i ∈ s, ∀ j ∈ s, ¬ adj i j\n\ndef TomonIsColoring {n q : ℕ} (adj : Fin n → Fin n → Prop) (c : Fin n → Fin q) : Prop :=\n  ∀ i j, adj i j → c i ≠ c j\n\ndef TomonLargeChromaticSmallIndependent {n : ℕ} (adj : Fin n → Fin n → Prop) (bound : ℝ) : Prop :=\n  (∀ s : Finset (Fin n), TomonIsIndependent adj s → (s.card : ℝ) ≤ (n : ℝ) / bound) ∧\n    ∀ (q : ℕ) (c : Fin n → Fin q), TomonIsColoring adj c → bound ≤ (q : ℝ)\n\ndef TomonPermutationExtremalBounds : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 0 < n → ∃ π : Equiv.Perm (Fin n),\n    TomonLargeChromaticSmallIndependent (TomonHasseAdj false (TomonPermutationPoint π))\n      ((2 : ℝ) ^ (c * Real.sqrt (Real.log n)))\n\ndef wishpool_target_prop : Prop := TomonPermutationExtremalBounds\n",
+    "state": "preparing",
+    "target_digest": "2b38b45c02ed620a7004bee5b173a29104064eb71e60c9f199e80a497ee3adfb"
+  },
+  "target_id": "proposition"
+}

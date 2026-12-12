@@ -24,6 +24,30 @@
           "value": "这是论文的主要随机排列构造。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement uses only positive graph orders when there is a logarithmic bound. The finite vertex indices identify distinct labeled points where injectivity is required.",
+        "correspondence": {
+          "conclusion": "There exists an absolute constant $c>0$ such that for every integer $n>0$ some permutation of length $n$ has an undirected Hasse diagram $G$ satisfying $\\alpha(G)\\le n2^{-c\\sqrt{\\log n}}$ and $\\chi(G)\\ge 2^{c\\sqrt{\\log n}}$.",
+          "correspondence": "PermutationPoint takes both ranks as the coordinates. HasseAdj false recognizes the covers of the coordinatewise relation. The constant precedes the universally quantified graph order.",
+          "definitions": "The poset is the coordinatewise partial order on points whose coordinates are a position and its permutation value. The graph is the undirected cover graph.",
+          "hypotheses": "The finite domains and any asymptotic or level conditions are bound explicitly.",
+          "reviewer": "site-review-7QKVm7RI2K-XIDDP9qso0BQ7-SUYY3eFHWpecl0zfoY",
+          "scope": "The previously quoted random permutation estimate gives orders that are polylogarithmic for the chromatic number. Here the result concerns existence of a specifically distributed permutation at every order.",
+          "source_statement": "The quotation is from Section 1, Theorem 2, page 2 of the fixed edition."
+        },
+        "dependencies": "The frozen file uses Mathlib, real arithmetic, finite functions and natural-number counts.",
+        "domains": "The poset is the coordinatewise partial order on points whose coordinates are a position and its permutation value. The graph is the undirected cover graph.",
+        "evidence": {
+          "audit_sha256": "d7c23e090702afeed63c08854a3de98b358f0f6075873151e1d56a4a27c74c5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc6597c165f0ba7056aa450abfba4d3a899a83a83b0331feb5697493ad01b2df"
+        },
+        "nonvacuity": "Finite label spaces include explicit points and permutations at each order. Uniform samples consist of all finite Boolean tables, including each constant table.",
+        "preparer": "site-publication-a4e0b98b0872688079fe25609918f38b29c695c6",
+        "reviewer": "site-review-7QKVm7RI2K-XIDDP9qso0BQ7-SUYY3eFHWpecl0zfoY",
+        "source_sha256": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf",
+        "target_digest": "2b38b45c02ed620a7004bee5b173a29104064eb71e60c9f199e80a497ee3adfb"
+      },
       "source": {
         "authors": [
           "István Tomon"
@@ -34,7 +58,7 @@
         "revision": "a4e0b98b0872688079fe25609918f38b29c695c6",
         "sha256": "c877a47e4cacdfeddc704b68e1a42d998b4233ffaeaa47105079c175ff2db1bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b38b45c02ed620a7004bee5b173a29104064eb71e60c9f199e80a497ee3adfb"
     }
   }
